@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compra Confirmada – Assista o Vídeo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #1a3a3a;
+    --bg2:       #143030;
+    --teal:      #2ec4a5;
+    --teal-dark: #1a9e84;
+    --teal-btn:  #28b896;
+    --gold:      #c9a96e;
+    --white:     #ffffff;
+    --off-white: #e8f4f2;
+    --text-muted:#a8cdc7;
+    --bar-track: rgba(255,255,255,0.12);
+    --bar-fill:  linear-gradient(90deg, #ff2e2e 0%, #cc0000 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(46,196,165,0.13) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232ec4a5' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    width: 100%;
+    background: var(--bg2);
+    border-bottom: 1px solid rgba(46,196,165,0.15);
+    padding: 14px 24px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 640px;
+    margin: 0 auto 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--off-white);
+  }
+  .progress-label span.pct {
+    color: #ff2e2e;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: .04em;
+    text-shadow: 0 0 12px rgba(255,46,46,0.7);
+    background: rgba(255,46,46,0.12);
+    border: 1px solid rgba(255,46,46,0.4);
+    padding: 3px 14px;
+    border-radius: 8px;
+  }
+  .progress-track {
+    max-width: 640px;
+    margin: 0 auto;
+    height: 10px;
+    background: var(--bar-track);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--bar-fill);
+    border-radius: 99px;
+    box-shadow: 0 0 10px rgba(255,46,46,0.8);
+    transition: width 1.4s cubic-bezier(.22,1,.36,1);
+    animation: barPulse 1s ease-in-out infinite;
+  }
+  .progress-tip {
+    max-width: 640px;
+    margin: 6px auto 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: .04em;
+  }
+  .progress-tip strong { color: var(--teal); }
+
+  /* ── MAIN CONTENT ── */
+  .hero {
+    max-width: 720px;
+    width: 100%;
+    padding: 52px 24px 64px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,169,110,0.15);
+    border: 1px solid rgba(201,169,110,0.45);
+    color: var(--gold);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 99px;
+    margin-bottom: 32px;
+    animation: fadeDown .6s ease both;
+  }
+  .badge svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* headline */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--white);
+    text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+    animation: fadeUp .7s .1s ease both;
+    margin-bottom: 4px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--teal);
+    display: block;
+  }
+
+  /* sub */
+  .sub {
+    font-size: clamp(.93rem, 2.2vw, 1.08rem);
+    font-weight: 400;
+    color: var(--off-white);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 20px auto 36px;
+    animation: fadeUp .7s .2s ease both;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+  }
+
+  /* video */
+  .video-wrap {
+    width: 100%;
+    max-width: 580px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(46,196,165,0.18);
+    animation: fadeUp .8s .3s ease both;
+    background: #0d2222;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    margin-bottom: 36px;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(1);
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .video-wrap:hover .play-btn {
+    transform: translate(-50%,-50%) scale(1.08);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .play-btn svg { width: 26px; height: 26px; margin-left: 4px; }
+
+  /* pulse ring */
+  .play-btn::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.4);
+    animation: pulse 2s ease infinite;
+  }
+
+  /* CTA */
+  .headline-tip {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255,46,46,0.18) 0%, rgba(255,46,46,0.08) 100%);
+    border: 2px solid rgba(255,46,46,0.55);
+    border-radius: 12px;
+    padding: 16px 28px;
+    margin: 18px auto 32px;
+    max-width: 540px;
+    line-height: 1.5;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    box-shadow: 0 0 20px rgba(255,46,46,0.18);
+    animation: fadeUp .7s .25s ease both, float 3s 1s ease-in-out infinite;
+  }
+  .headline-tip strong { color: #ff5252; font-size: 1.3rem; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0);    box-shadow: 0 0 20px rgba(255,46,46,0.18); }
+    50%       { transform: translateY(-6px); box-shadow: 0 8px 28px rgba(255,46,46,0.32); }
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #2ab8a0;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    padding: 22px 56px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 8px 30px rgba(28,160,128,0.4);
+    transition: transform .18s ease, box-shadow .18s ease;
+    animation: fadeUp .8s .4s ease both;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 14px 40px rgba(28,160,128,0.6);
+  }
+  .cta-btn:active { transform: translateY(0) scale(.99); }
+  .cta-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .cta-meta {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: fadeUp .8s .5s ease both;
+  }
+  .cta-meta span { display: flex; align-items: center; gap: 5px; }
+  .cta-meta .strike { text-decoration: line-through; opacity: .5; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes barPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(255,46,46,0.7); opacity: 1; }
+    50%       { box-shadow: 0 0 22px rgba(255,46,46,1);  opacity: .82; }
+  }
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-14px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%   { transform: scale(1);   opacity: .7; }
+    70%  { transform: scale(1.5); opacity: 0;  }
+    100% { transform: scale(1.5); opacity: 0;  }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Sua matrícula está</span>
+    <span class="pct">80% concluída</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="bar"></div>
+  </div>
+  <p class="progress-tip-hidden"></p>
+</div>
+
+<!-- ── HERO ── -->
+<main class="hero">
+
+  <p class="headline-tip">⚡ <strong>Último passo:</strong> assista o vídeo e entenda como ativar seu acesso completo</p>
+
+  <div class="video-wrap" id="videoWrap">
+    <iframe
+      src="https://www.youtube.com/embed/XO4Yn4GE5Fk?si=v8ozFViSc4UovChY"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- CTA -->
+  <a href="#agendar" class="cta-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+      <line x1="16" y1="2" x2="16" y2="6"/>
+      <line x1="8" y1="2" x2="8" y2="6"/>
+      <line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    Agendar Meu Diagnóstico Gratuito
+  </a>
+
+  <div class="cta-meta">
+    <span><span class="strike">R$ 200,00</span></span>
+    <span>·</span>
+    <span>Gratuito para quem adquiriu o Guia</span>
+    <span>·</span>
+    <span>40 a 60 minutos</span>
+  </div>
+
+</main>
+
+<script>
+  // Animate progress bar on load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('bar').style.width = '80%';
+    }, 300);
+  });
+
+  // Play button click – swap in your embed URL
+  document.getElementById('videoWrap').addEventListener('click', function () {
+    // Example with Vimeo: replace SUA_ID_AQUI with your video ID
+    // this.innerHTML = '<iframe src="https://player.vimeo.com/video/SUA_ID_AQUI?autoplay=1" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    console.log('Reproduzir vídeo aqui — insira o embed no script.');
+  });
+</script>
+</body>
+</html>
